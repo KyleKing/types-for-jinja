@@ -7,11 +7,13 @@ property that actually matters and the one that survives a backend changing its 
 """
 
 import re
+import subprocess  # ruff:ignore[suspicious-subprocess-import]
 from pathlib import Path, PurePosixPath
 
 import pytest
 
 from types_for_jinja import manifest
+from types_for_jinja.cli import main
 from types_for_jinja.generate import generate, write
 from types_for_jinja.remap import Remapper, detect, remap
 
@@ -173,3 +175,17 @@ def test_ty_full_shows_the_template_line_under_the_remapped_path(project, remapp
 
     assert '<h1>Hello {{ user.naem }}</h1>' in rewritten
     assert '_ = user.naem' not in rewritten
+
+
+@requires_checker('ty')
+def test_ty_over_gitignored_stubs_must_name_them(project, capfd):
+    """Ty drops a gitignored path it was not named, so the bare command would pass unchecked."""
+    subprocess.run(['git', 'init', '--quiet'], cwd=project, check=True)  # ruff:ignore[start-process-with-partial-path]
+    (project / '.gitignore').write_text(f'{STUB_DIR}/\n', encoding='utf-8')
+
+    refused = main(['remap', '--', 'ty', 'check', '--extra-search-path', '.', '.'])
+    named = main(['remap', '--', 'ty', 'check', '--extra-search-path', '.', '.', STUB_DIR])
+
+    assert refused == 2  # noqa: PLR2004
+    assert f'ty check . {STUB_DIR}' in capfd.readouterr().err
+    assert named == 1

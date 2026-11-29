@@ -93,6 +93,12 @@ def _remap(args: argparse.Namespace) -> int:
     if not args.command_argv:
         print(remap(sys.stdin.read(), remapper, args.format), end='')  # ruff:ignore[print]
         return 0
+    if _ty_skips(args.command_argv, args.out_dir):
+        _warn(
+            f'ty skips {args.out_dir} because git ignores it, so no template would be checked; '
+            f'name it on the command line: types-for-jinja remap -- ty check . {args.out_dir}'
+        )
+        return _EXIT_BAD_CONFIG
     result = subprocess.run(  # ruff:ignore[subprocess-without-shell-equals-true]
         args.command_argv,
         capture_output=True,
@@ -102,6 +108,22 @@ def _remap(args: argparse.Namespace) -> int:
     print(remap(result.stdout, remapper, args.format), end='')  # ruff:ignore[print]
     print(result.stderr, end='', file=sys.stderr)  # ruff:ignore[print]
     return result.returncode
+
+
+def _ty_skips(command_argv: list[str], out_dir: Path) -> bool:
+    """Whether ty would pass without reading the stubs: it drops gitignored paths it was not named."""
+    if Path(command_argv[0]).name != 'ty':
+        return False
+    stubs = out_dir.resolve()
+    named = [Path(arg).resolve() for arg in command_argv[1:] if not arg.startswith('-')]
+    if any(path == stubs or path.is_relative_to(stubs) for path in named):
+        return False
+    ignored = subprocess.run(  # ruff:ignore[subprocess-without-shell-equals-true]
+        ['git', 'check-ignore', '--quiet', str(out_dir)],  # ruff:ignore[start-process-with-partial-path]
+        capture_output=True,
+        check=False,
+    )
+    return ignored.returncode == 0
 
 
 def _wrapper_config(args: argparse.Namespace, config: Config) -> Config:
