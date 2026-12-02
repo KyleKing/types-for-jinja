@@ -87,8 +87,8 @@ error[unresolved-attribute]: Object of type `User` has no attribute `naem`
   |
 ```
 
-`remap` reads text output from ty, mypy, and pyright, plus `pyright
---outputjson`, `mypy --output json`, and ty's `gitlab` and `github` formats.
+`remap` reads text output from ty, mypy, and pyright, plus `pyright --outputjson`,
+`mypy --output json`, and ty's `gitlab` and `github` formats.
 A path outside the stub tree passes through untouched, so piping a whole-project
 run leaves the project's own diagnostics exactly as the checker wrote them.
 
@@ -156,8 +156,7 @@ extensions = ["do", "i18n", "loopcontrols"]
 `i18n` also declares the names it injects (`_`, `gettext`, `ngettext`,
 `pgettext`, `npgettext`), so a template using them needs nothing else.
 Jinja's own globals (`namespace`, `cycler`, `joiner`, `lipsum`) are declared
-automatically when a template names one, including the `{% set ns.total = ...
-%}` form.
+automatically when a template names one, including the `{% set ns.total = ... %}` form.
 
 Jinja's built-in filters carry their return type, so a filtered expression is
 still checked:
@@ -306,8 +305,8 @@ suppression = "ty" # portable (default), mypy, pyright, or ty
 ```
 
 The default emits `# type: ignore`, which pyright, ty, and mypy all honour.
-Naming a checker emits only what that checker reads, so `pyright` writes `#
-pyright: ignore` and mypy will not honour it.
+Naming a checker emits only what that checker reads, so `pyright` writes
+`# pyright: ignore` and mypy will not honour it.
 Suppression is blanket per line rather than per code, because rule codes differ
 between checkers and a wrong one fails to suppress.
 

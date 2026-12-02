@@ -73,7 +73,7 @@ uv publish
 |------------------------------------------------|-----------:|--------:|---------:|---------:|
 | `types_for_jinja/__init__.py`                  | 4          | 0       | 0        | 100.0%   |
 | `types_for_jinja/_runtime_type_check_setup.py` | 13         | 0       | 37       | 100.0%   |
-| `types_for_jinja/cli.py`                       | 108        | 11      | 0        | 87.5%    |
+| `types_for_jinja/cli.py`                       | 120        | 5       | 0        | 94.2%    |
 | `types_for_jinja/complete.py`                  | 194        | 14      | 0        | 89.8%    |
 | `types_for_jinja/components.py`                | 104        | 4       | 0        | 94.3%    |
 | `types_for_jinja/config.py`                    | 72         | 0       | 0        | 100.0%   |
@@ -81,17 +81,17 @@ uv publish
 | `types_for_jinja/emit.py`                      | 39         | 0       | 0        | 100.0%   |
 | `types_for_jinja/filters.py`                   | 19         | 0       | 0        | 100.0%   |
 | `types_for_jinja/generate.py`                  | 130        | 0       | 0        | 100.0%   |
-| `types_for_jinja/header.py`                    | 79         | 0       | 2        | 100.0%   |
-| `types_for_jinja/layout.py`                    | 175        | 10      | 0        | 90.2%    |
+| `types_for_jinja/header.py`                    | 84         | 0       | 2        | 100.0%   |
+| `types_for_jinja/layout.py`                    | 175        | 8       | 0        | 92.2%    |
 | `types_for_jinja/lsp.py`                       | 210        | 29      | 0        | 81.2%    |
 | `types_for_jinja/manifest.py`                  | 62         | 1       | 0        | 97.1%    |
 | `types_for_jinja/members.py`                   | 154        | 14      | 0        | 88.0%    |
 | `types_for_jinja/remap.py`                     | 248        | 17      | 0        | 89.0%    |
 | `types_for_jinja/resolve.py`                   | 21         | 2       | 0        | 92.6%    |
 | `types_for_jinja/suppress.py`                  | 26         | 0       | 0        | 100.0%   |
-| `types_for_jinja/transpile.py`                 | 461        | 54      | 0        | 86.2%    |
+| `types_for_jinja/transpile.py`                 | 594        | 41      | 0        | 91.7%    |
 | `types_for_jinja/wrapper.py`                   | 124        | 3       | 0        | 96.2%    |
-| **Totals**                                     | 2254       | 159     | 39       | 90.3%    |
+| **Totals**                                     | 2404       | 138     | 39       | 92.0%    |
 
-Generated on: 2026-09-22
+Generated on: 2026-12-02
 <!-- {cte} -->

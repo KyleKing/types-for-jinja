@@ -112,8 +112,8 @@ static_url     Variable  static_url: Callable[[str], str] (global)
 user           Field     user: User (parameter)
 ```
 
-Loop and macro variables appear only inside the body that binds them, and a `{%
-set %}` name only after the line that sets it.
+Loop and macro variables appear only inside the body that binds them, and a `{% set %}`
+name only after the line that sets it.
 `K` (`vim.lsp.buf.hover`) reports the same description for the name under the
 cursor.
 
@@ -141,8 +141,9 @@ An expression whose type cannot be resolved offers nothing rather than guessing.
 The shipped config runs `types-for-jinja-lsp` from `PATH`, which works when the
 project venv is active.
 For a project-local venv without activation, either point `cmd` at the absolute
-path (`<root>/.venv/bin/types-for-jinja-lsp`), use the `uv run` form (`cmd = {
-'uv', 'run', 'types-for-jinja-lsp' }`), or use the venv-resolving function shown
+path (`<root>/.venv/bin/types-for-jinja-lsp`), use the `uv run` form
+(`cmd = { 'uv', 'run', 'types-for-jinja-lsp' }`), or use the venv-resolving function
+shown
 in the comments of `types_for_jinja.lua`.
 
 ## When it re-checks

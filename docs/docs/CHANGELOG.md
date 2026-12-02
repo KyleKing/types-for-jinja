@@ -2,6 +2,24 @@
 
 ### Fix
 
+- **deps**: raise locked packages past open Dependabot advisories and bump doneram to v3.2.2
+- **transpile**: check macro-only files and bind caller, call-block arguments, and block set names
+- **transpile**: emit imports from included files in includee as well
+- **transpile**: emit imports nested in other directives as well
+- make default filter work via tracking of defined names
+- emit child-exported assignments before parent-render
+- **transpile**: emit imports to extends blocks
+- **transpile**: support line-less nodes
+- catch bad configuration
+
+### Refactor
+
+- **transpile**: shorten comments from the contributed fixes
+
+## 1.1.4 (2026-09-22)
+
+### Fix
+
 - **transpile**: Emit pass for an empty for-else body
 - **deps**: bump gitpython to 3.1.61
 - lock pkl for the platforms CI installs on

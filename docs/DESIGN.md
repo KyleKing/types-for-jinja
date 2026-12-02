@@ -237,8 +237,8 @@ fails rather than skips.
 
 Two defects had to be fixed first, and both were invisible under pyright alone.
 The stub reused one `_` name for every expression check, so mypy took its
-declared type from the first assignment and reported `Incompatible types in
-assignment` on every later one.
+declared type from the first assignment and reported `Incompatible types in assignment`
+on every later one.
 The preamble now declares `_: _TJAny`.
 The generated filter signatures also had `...` bodies in a real module, which ty
 reports as `empty-body`, so they raise instead.
@@ -249,8 +249,9 @@ A third was invisible under any single configuration.
 The generated stub-to-stub imports used bare module names, which only resolved
 because ty and mypy infer the output directory as a source root when it has no
 `__init__.py`.
-Passing an explicit search path defeats that inference, so `ty check
---extra-search-path . .` reported `unresolved-import` on every template using a
+Passing an explicit search path defeats that inference, so
+`ty check --extra-search-path . .` reported `unresolved-import` on every template using
+a
 filter or a cross-file macro.
 The imports are relative now, over a package marker at the output root, which
 resolves structurally in every invocation shape measured:
