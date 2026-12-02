@@ -56,7 +56,11 @@ def _generate(templates: list[Path], out_dir: Path, *, check_only: bool) -> int:
     for template, reason in generated.skipped:
         _warn(f'skipped {template}: {reason}')
     for template in generated.unaligned:
-        _warn(f'{template} has no line-aligned form; its stub uses # L markers instead')
+        _warn(
+            f'{template}: nothing is wrong with the template, but its stub cannot match it line for line '
+            '(usually a macro or block comes before the {#def #} header). Pipe checker output through '
+            '`types-for-jinja remap` to see template lines, or put `{#def #}` on line 1 to align it'
+        )
     if check_only:
         outdated = stale(generated)
         for path in outdated:
