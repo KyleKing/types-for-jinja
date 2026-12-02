@@ -115,3 +115,44 @@ def test_declared_macro_param_with_a_default_stays_typed(examples_project):
 def test_undeclared_macro_params_still_check_the_body(examples_project):
     """Without a macro {#def #} block nothing regresses; the params are simply untyped."""
     assert _checked(_OK) == []
+
+
+_MACRO_ONLY = """{% macro card(owner) %}
+  {#def
+  from examples.models import User
+  owner: User
+  #}
+  <p>{{ owner.naem }}</p>
+{% endmacro %}
+"""
+
+_CALLER = """{#def
+items: list[str]
+#}
+{% macro box(rows) %}
+  {#def
+  rows: list[str]
+  #}
+  <div>{{ caller() }}{% for row in rows %}{{ caller(row, 2) }}{% endfor %}</div>
+{% endmacro %}
+{% call box(items) %}hi{% endcall %}
+{% call(name, count) box(items) %}{{ name }}{{ count }}{% endcall %}
+"""
+
+_BLOCK_SET = """{#def
+#}
+{% set views %}<b>x</b>{% endset %}
+{{ views }}{{ missing_var }}
+"""
+
+
+def test_file_whose_macros_carry_the_only_headers_is_still_checked(examples_project):
+    assert [entry.line for entry in _checked(_MACRO_ONLY)] == [6]
+
+
+def test_caller_and_call_block_arguments_are_bound(examples_project):
+    assert _checked(_CALLER) == []
+
+
+def test_block_set_binds_its_name(examples_project):
+    assert [entry.line for entry in _checked(_BLOCK_SET)] == [4]

@@ -419,7 +419,7 @@ def _emit_node(node: nodes.Node, out: list[Line], indent: int, ctx: _Emit) -> No
         case nodes.Assign():
             _emit_assign(node, out, indent)
         case nodes.AssignBlock():
-            _emit_body(node.body, out, indent, ctx)
+            _emit_assign_block(node, out, indent, ctx)
         case nodes.FilterBlock():
             _emit_body(node.body, out, indent, ctx)
         case nodes.Scope() | nodes.Block():
@@ -428,7 +428,9 @@ def _emit_node(node: nodes.Node, out: list[Line], indent: int, ctx: _Emit) -> No
             _emit_with(node, out, indent, ctx)
         case nodes.CallBlock():
             _emit_expr_check(node.call, out, indent)
-            _emit_body(node.body, out, indent, ctx)
+            out.extend(Line(indent, f'{_ident(arg.name)} = _tj_any()', node.lineno) for arg in node.args)
+            with _scoped(_BOUND.get() | {arg.name for arg in node.args}):
+                _emit_body(node.body, out, indent, ctx)
         case nodes.Include():
             _emit_include(node, out, indent, ctx)
         case nodes.Macro():
@@ -484,6 +486,12 @@ def _emit_assign(node: nodes.Assign, out: list[Line], indent: int) -> None:
     out.append(Line(indent, f'{target} = {value}', node.lineno))
 
 
+def _emit_assign_block(node: nodes.AssignBlock, out: list[Line], indent: int, ctx: _Emit) -> None:
+    value = "''" if node.filter is None else '_tj_any()'
+    out.append(Line(indent, f'{_target(node.target)} = {value}', node.lineno))
+    _emit_body(node.body, out, indent, ctx)
+
+
 def _emit_with(node: nodes.With, out: list[Line], indent: int, ctx: _Emit) -> None:
     for target, value in zip(node.targets, node.values, strict=False):
         name = _target(target)
@@ -527,12 +535,16 @@ def _emit_macro(
     name = alias or node.name
     signature = _macro_params(node, ctx.macro_types)
     out.append(Line(indent, f'def {name}({signature}) -> _TJAny:', node.lineno))
-    inner: list[Line] = []
-    with _scoped(_BOUND.get() | {arg.name for arg in node.args}):
+    inner: list[Line] = [Line(indent + 1, 'caller = _tj_any', node.lineno)] if _calls_caller(node) else []
+    with _scoped(_BOUND.get() | {arg.name for arg in node.args} | {'caller'}):
         _emit_body(node.body, inner, indent + 1, ctx)
     if not inner:
         inner.append(Line(indent + 1, 'pass', node.lineno))
     out.extend(inner)
+
+
+def _calls_caller(node: nodes.Macro) -> bool:
+    return any(name.name == 'caller' for name in node.find_all(nodes.Name))
 
 
 def _emit_macro_stub(

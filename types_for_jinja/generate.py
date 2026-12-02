@@ -25,7 +25,7 @@ from types_for_jinja.emit import (
     stale_files,
     write_files,
 )
-from types_for_jinja.header import header_errors, parse_header
+from types_for_jinja.header import header_errors, parse_checked_header
 from types_for_jinja.layout import layout
 from types_for_jinja.suppress import annotate
 from types_for_jinja.transpile import UnsupportedTemplateError, build_environment, transpile
@@ -107,7 +107,7 @@ def diagnose(source: str, template: Path, config: Config) -> list[Diagnostic]:
     These are the only diagnostics types-for-jinja raises itself. Everything about the types
     inside the template comes from the project's own checker reading the generated stub.
     """
-    header = parse_header(source, config.syntax)
+    header = parse_checked_header(source, config.syntax)
     if header is None:
         return [Diagnostic(template, 1, 1, 'warning', 'no {#def ... #} type header; skipped', 'no-header')]
     malformed = header_errors(header)
@@ -196,7 +196,7 @@ def _prune_empty_dirs(candidates: set[Path], out_dir: Path) -> None:
 
 def _stub_for(template: Path, out_dir: Path, config: Config, override: str | None = None) -> Stub | str:
     source = template.read_text(encoding='utf-8') if override is None else override
-    header = parse_header(source, config.syntax)
+    header = parse_checked_header(source, config.syntax)
     if header is None:
         return 'no {#def ... #} type header'
     if malformed := header_errors(header):

@@ -71,6 +71,14 @@ def parse_header(source: str, syntax: Syntax | None = None) -> TemplateHeader | 
     return _parse_block(match, source)
 
 
+def parse_checked_header(source: str, syntax: Syntax | None = None) -> TemplateHeader | None:
+    """Return the template's header, or an empty one when only its macros carry ``{#def #}`` blocks."""
+    header = parse_header(source, syntax)
+    if header is None and parse_defs(source, syntax):
+        return TemplateHeader(imports=[], params=[], lineno=1)
+    return header
+
+
 def parse_defs(source: str, syntax: Syntax | None = None) -> list[TemplateHeader]:
     """Return every ``{#def ... #}`` declaration in ``source``, in source order."""
     header_re, _ = _patterns(syntax or Syntax())
