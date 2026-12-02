@@ -8,9 +8,10 @@ line carries a ``# L<n>`` marker back to its source line in the template.
 
 from __future__ import annotations
 
+import ast
 import contextvars
 import keyword
-from collections.abc import Generator
+from collections.abc import Generator, Iterable
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -42,6 +43,11 @@ _DEFAULT_FILTERS = frozenset({'default', 'd'})
 """Filters that accept a missing value instead of raising, ``StrictUndefined`` included."""
 
 _BOUND: contextvars.ContextVar[frozenset[str]] = contextvars.ContextVar('_tj_bound_names', default=frozenset())
+
+_MAPPINGS: contextvars.ContextVar[frozenset[str]] = contextvars.ContextVar('_tj_mapping_names', default=frozenset())
+
+_MAPPING_TYPES = frozenset({'DefaultDict', 'Dict', 'Mapping', 'MutableMapping', 'OrderedDict', 'defaultdict', 'dict'})
+_DICT_METHODS = frozenset(dir(dict))
 
 JINJA_GLOBALS = ('cycler', 'joiner', 'lipsum', 'namespace')
 """Globals Jinja puts in every Environment, which are otherwise undefined variables.
@@ -187,6 +193,8 @@ def transpile(
     )
     # Set before ``_split_top_level``: loading a base template emits its macros immediately.
     token = _BOUND.set(ambient | _bindings_in([tree]))
+    declared = [*((param.name, param.annotation) for param in header.params), *config.globals]
+    mappings = _MAPPINGS.set(_mapping_names(declared) - _bindings_in([tree]))
     try:
         split = _split_top_level(tree, ctx)
         # Assignments in the extended template are in scope for its expressions.
@@ -205,6 +213,7 @@ def transpile(
         finally:
             _BOUND.reset(widened)
     finally:
+        _MAPPINGS.reset(mappings)
         _BOUND.reset(token)
 
 
@@ -539,8 +548,14 @@ def _emit_macro(
     signature = _macro_params(node, ctx.macro_types, caller=_calls_caller(node))
     out.append(Line(indent, f'def {name}({signature}) -> _TJAny:', node.lineno))
     inner: list[Line] = []
-    with _scoped(_BOUND.get() | {arg.name for arg in node.args} | {'caller'}):
-        _emit_body(node.body, inner, indent + 1, ctx)
+    declared = ctx.macro_types.get(node.lineno, {}).items()
+    own = _mapping_names(declared) - _bindings_in(node.body)
+    token = _MAPPINGS.set((_MAPPINGS.get() - {arg.name for arg in node.args}) | own)
+    try:
+        with _scoped(_BOUND.get() | {arg.name for arg in node.args} | {'caller'}):
+            _emit_body(node.body, inner, indent + 1, ctx)
+    finally:
+        _MAPPINGS.reset(token)
     if not inner:
         inner.append(Line(indent + 1, 'pass', node.lineno))
     out.extend(inner)
@@ -843,6 +858,8 @@ def _expr(node: nodes.Node) -> str:  # ruff:ignore[complex-structure, too-many-r
             return _ident(node.name)
         case nodes.Const():
             return repr(node.value)
+        case nodes.Getattr() if _is_mapping_key(node):
+            return f'{_expr(node.node)}[{node.attr!r}]'
         case nodes.Getattr():
             return f'{_expr(node.node)}.{node.attr}'
         case nodes.Getitem():
@@ -876,6 +893,28 @@ def _expr(node: nodes.Node) -> str:  # ruff:ignore[complex-structure, too-many-r
             return f'({node.operator}{sep}{_expr(node.node)})'
         case _:
             raise UnsupportedTemplateError(type(node).__name__)
+
+
+def _is_mapping_key(node: nodes.Getattr) -> bool:
+    return (
+        isinstance(node.node, nodes.Name)
+        and node.node.name in _MAPPINGS.get()
+        and node.attr not in _DICT_METHODS
+    )
+
+
+def _mapping_names(declared: Iterable[tuple[str, str | None]]) -> frozenset[str]:
+    return frozenset(name for name, annotation in declared if annotation and _is_mapping_annotation(annotation))
+
+
+def _is_mapping_annotation(annotation: str) -> bool:
+    try:
+        tree = ast.parse(annotation, mode='eval').body
+    except SyntaxError:
+        return False
+    base = tree.value if isinstance(tree, ast.Subscript) else tree
+    name = base.attr if isinstance(base, ast.Attribute) else base.id if isinstance(base, ast.Name) else None
+    return name in _MAPPING_TYPES
 
 
 def _compare(node: nodes.Compare) -> str:

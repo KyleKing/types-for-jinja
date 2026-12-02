@@ -66,3 +66,20 @@ def test_for_else_with_only_literal_text_is_valid_python():
     code = _code('{#def items: list[str] #}\n{% for item in items %}{{ item }}{% else %}text{% endfor %}')
 
     ast.parse(code)
+
+
+def test_dict_key_read_as_attribute_is_item_access_unless_it_is_a_method_or_rebound():
+    src = (
+        '{#def paths: dict[str, str], user: User #}\n'
+        '{{ paths.flag }}{{ paths.items() }}{{ user.name }}\n'
+        '{% macro card(opts) %}{#def opts: Mapping[str, int] #}{{ opts.size }}{% endmacro %}\n'
+        '{% for paths in [user] %}{{ paths.flag }}{% endfor %}'
+    )
+
+    code = _code(src)
+
+    assert "paths['flag']" not in code
+    assert 'paths.items()' in code
+    assert 'user.name' in code
+    assert "opts['size']" in code
+    assert "paths['flag']" in _code('{#def paths: dict[str, str] #}\n{{ paths.flag }}')
