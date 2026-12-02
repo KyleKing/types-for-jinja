@@ -65,8 +65,7 @@ class _Emit:
     seen: frozenset[Path] = frozenset()
     # Header params, configured globals, and Jinja's own globals: visible in every nested stub.
     ambient: frozenset[str] = frozenset()
-    # Imports from a template pulled in by ``{% include %}``. They have to stay outside
-    # ``_render``: layout dedents the render body, which would pull a namespace class apart.
+    # Imports from included templates stay outside ``_render``, whose body layout dedents.
     included_imports: list[Line] = field(default_factory=list)
 
 
@@ -238,16 +237,11 @@ def _emit_module(
     _emit_body(split.render_nodes, body, 1, ctx)
     inherited: list[Line] = []
     _emit_body(split.base_nodes, inherited, 1, ctx)
-    # Jinja runs a child's top-level assignments before rendering the parent, on either side of
-    # `{% extends %}`. The parent is checked in the sidecar, which cannot see the child module, so
-    # the assignments are copied in front of it with their real right-hand sides. Stamping them
-    # with the extends line keeps that order under the stable line sort, and marking them foreign
-    # leaves the originals in the child so the aligned stub stays line-aligned.
+    # The sidecar cannot see the child module, so its assignments are copied ahead of the parent.
     if inherited:
         body.extend(_exported_assignments(split.render_nodes, split.base_lineno))
     body.extend(_mark_foreign(inherited, split.base_lineno))
     body.extend(Line(1, use.call, use.lineno) for use in uses)
-    # Filled while the body was emitted. Inserted above ``_render`` so the dedent leaves them.
     lines[render_at:render_at] = ctx.included_imports
     body.sort(key=lambda line: line.lineno)
     if not body:
@@ -357,12 +351,7 @@ def _unique(items: list[str]) -> list[str]:
 
 
 def _exported_assignments(render_nodes: list[nodes.Node], lineno: int) -> list[Line]:
-    """Top-level ``{% set %}``s, as foreign lines the extended template is checked against.
-
-    Only assignments that are direct children of the template. A ``{% set %}`` inside a block or
-    loop is a different scope and does not reach the parent; one nested in ``{% if %}`` does, and
-    stays invisible here.
-    """
+    """Top-level ``{% set %}``s as foreign lines; one nested in ``{% if %}`` is not seen."""
     exported: list[Line] = []
     for node in render_nodes:
         if isinstance(node, nodes.Assign):
@@ -539,8 +528,6 @@ def _emit_macro(
     signature = _macro_params(node, ctx.macro_types)
     out.append(Line(indent, f'def {name}({signature}) -> _TJAny:', node.lineno))
     inner: list[Line] = []
-    # A macro's parameters are local to its body, including one loaded from a base template
-    # whose names were not part of the caller's scope.
     with _scoped(_BOUND.get() | {arg.name for arg in node.args}):
         _emit_body(node.body, inner, indent + 1, ctx)
     if not inner:
@@ -649,8 +636,7 @@ def _emit_include(node: nodes.Include, out: list[Line], indent: int, ctx: _Emit)
     body: list[Line] = [Line(1, imp, node.lineno) for imp in header.imports]
     body.append(Line(1, f'def {name}({_signature(header)}) -> None:', node.lineno))
     # depth=0: the sidecar this lands in always sits at the output root (see _sidecar).
-    # The included body is checked as its own function, so only its header, its own
-    # bindings, and the ambient names (which the sidecar preamble still declares) are in scope.
+    # The included body is its own function: only its header, bindings, and ambient names are in scope.
     include_names = ctx.ambient | {param.name for param in header.params} | _bindings_in([loaded.tree])
     with _scoped(include_names):
         inner: list[Line] = [Line(2, imp, node.lineno) for imp in filter_imports(loaded.tree, depth=0)]
@@ -679,7 +665,6 @@ def _emit_untyped_include(
     inner: list[Line] = []
     included = replace(ctx, macro_types=types, seen=loaded.seen)
     _emit_included_imports(body, included, node.lineno)
-    # An untyped include is inlined into the caller's scope, plus the names it binds itself.
     with _scoped(_BOUND.get() | _bindings_in(body)):
         _emit_body(body, inner, indent, included)
     out.extend(_mark_foreign(inner, node.lineno))
@@ -712,11 +697,7 @@ def _load_template(reference: nodes.Node, ctx: _Emit) -> _LoadedTemplate | None:
 
 
 def _emit_included_imports(nodes: list[nodes.Node], ctx: _Emit, lineno: int) -> None:
-    """Bind ``{% import %}`` and ``{% from %}`` from a template ``{% include %}`` pulls in.
-
-    The included body is copied into this stub, so a call there is checked here. The import
-    tag is not itself a call, and dropping it leaves the alias undefined.
-    """
+    """Bind imports from an included template, whose body is copied into this stub."""
     defs: list[Line] = []
     found: list[str] = []
     _emit_nested_imports(nodes, ctx, defs, found)
@@ -730,12 +711,7 @@ def _emit_nested_imports(
     module_defs: list[Line],
     imports: list[str],
 ) -> None:
-    """Bind macros imported from inside a block, branch, or macro.
-
-    ``_split_top_level`` only emits an ``{% import %}`` or ``{% from %}`` that is a direct
-    child of the template. Anywhere else the body walker has no case for the tag, so it
-    emits the call and drops the binding, and the checker reports the alias as undefined.
-    """
+    """Bind macros imported from inside a block, branch, or macro, which the body walker drops."""
     for root in roots:
         _emit_imports_under(root, ctx, module_defs, imports)
 
@@ -972,13 +948,7 @@ def _filtered(node: nodes.Filter | nodes.Test) -> str:
 
 
 def _soft_default(node: nodes.Node) -> nodes.Filter | None:
-    """A ``default``/``d`` whose value is a bare name this template never binds.
-
-    Jinja passes that name in as an Undefined object instead of raising, and that is true
-    with ``StrictUndefined`` as well. The filter then returns its default argument, so the
-    stub has to check that argument rather than the missing name. Attribute access stays
-    strict: ``foo.bar | default`` still raises under ``StrictUndefined``.
-    """
+    """A ``default``/``d`` on a bare unbound name, which Jinja accepts even under ``StrictUndefined``."""
     if not isinstance(node, nodes.Filter) or node.name not in _DEFAULT_FILTERS:
         return None
     value = node.node
@@ -1000,8 +970,7 @@ def _softened_default(node: nodes.Filter) -> str:
             checked.append(rendered)
     if not checked:
         return value
-    # The extras (the ``boolean`` flag, usually) still need checking. Indexing keeps the
-    # default argument's type as the type of the whole expression.
+    # Indexing keeps the default argument's type for the whole expression.
     return f'({value}, {", ".join(checked)})[0]'
 
 
