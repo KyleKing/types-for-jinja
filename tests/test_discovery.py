@@ -106,3 +106,10 @@ def test_generate_with_no_paths_and_no_template_dirs_says_so(project, capsys):
 
     assert code == _EXIT_BAD_CONFIG
     assert 'no template_dirs configured' in capsys.readouterr().err
+
+
+def test_a_path_that_does_not_exist_is_an_error_not_a_traceback(project, capsys):
+    code = main(['generate', 'no/such/templates'])
+
+    assert code == _EXIT_BAD_CONFIG
+    assert 'no such file or directory: no/such/templates' in capsys.readouterr().err

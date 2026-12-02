@@ -234,6 +234,11 @@ def _dispatch(argv: list[str] | None) -> int:
     if not paths:
         _warn('no paths given and no template_dirs configured')
         return _EXIT_BAD_CONFIG
+    missing = [path for path in paths if not path.exists()]
+    if missing:
+        for path in missing:
+            _warn(f'no such file or directory: {path}')
+        return _EXIT_BAD_CONFIG
     templates = _iter_templates(paths, config)
     if args.command == 'generate':
         return _generate(templates, args.out_dir, check_only=args.check)
