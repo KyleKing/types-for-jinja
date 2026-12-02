@@ -504,7 +504,7 @@ def _emit_with(node: nodes.With, out: list[Line], indent: int, ctx: _Emit) -> No
     _emit_body(node.body, out, indent, ctx)
 
 
-def _macro_params(node: nodes.Macro, macro_types: MacroTypes) -> str:
+def _macro_params(node: nodes.Macro, macro_types: MacroTypes, *, caller: bool = False) -> str:
     """Render the macro's parameter list, annotated from its own ``{#def #}`` block.
 
     An undeclared parameter stays unannotated so the checker infers it rather than
@@ -512,10 +512,13 @@ def _macro_params(node: nodes.Macro, macro_types: MacroTypes) -> str:
     """
     declared = macro_types.get(node.lineno, {})
     offset = len(node.args) - len(node.defaults)
-    return ', '.join(
+    params = [
         _macro_param(_ident(arg.name), declared.get(arg.name), defaulted=index >= offset)
         for index, arg in enumerate(node.args)
-    )
+    ]
+    if caller:
+        params.extend(['*', f'caller: {_ANY} = _tj_default'])
+    return ', '.join(params)
 
 
 def _macro_param(name: str, type_str: str | None, *, defaulted: bool) -> str:
@@ -533,9 +536,9 @@ def _emit_macro(
     alias: str | None = None,
 ) -> None:
     name = alias or node.name
-    signature = _macro_params(node, ctx.macro_types)
+    signature = _macro_params(node, ctx.macro_types, caller=_calls_caller(node))
     out.append(Line(indent, f'def {name}({signature}) -> _TJAny:', node.lineno))
-    inner: list[Line] = [Line(indent + 1, 'caller = _tj_any', node.lineno)] if _calls_caller(node) else []
+    inner: list[Line] = []
     with _scoped(_BOUND.get() | {arg.name for arg in node.args} | {'caller'}):
         _emit_body(node.body, inner, indent + 1, ctx)
     if not inner:

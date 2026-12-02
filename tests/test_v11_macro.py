@@ -139,6 +139,19 @@ items: list[str]
 {% call(name, count) box(items) %}{{ name }}{{ count }}{% endcall %}
 """
 
+_CALLER_TEST = """{#def
+#}
+{% macro box(label) %}
+  {#def
+  label: str
+  #}
+  {% if caller %}
+    {{ caller() }}
+  {% endif %}
+  {{ label }}
+{% endmacro %}
+"""
+
 _BLOCK_SET = """{#def
 #}
 {% set views %}<b>x</b>{% endset %}
@@ -152,6 +165,10 @@ def test_file_whose_macros_carry_the_only_headers_is_still_checked(examples_proj
 
 def test_caller_and_call_block_arguments_are_bound(examples_project):
     assert _checked(_CALLER) == []
+
+
+def test_a_macro_can_test_whether_it_has_a_caller(examples_project):
+    assert _checked(_CALLER_TEST) == []
 
 
 def test_block_set_binds_its_name(examples_project):
