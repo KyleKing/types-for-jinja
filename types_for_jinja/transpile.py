@@ -1018,7 +1018,7 @@ def filter_imports(*trees: nodes.Node, depth: int = 0) -> list[str]:
             for node in tree.find_all(nodes.Filter)
             if node.node is not None and node.name in filters.RETURNS and _soft_default(node) is None
         )
-        if any(node.node is not None and not _is_none_test(node) for node in tree.find_all(nodes.Test)):
+        if any(not _is_none_test(node) for node in tree.find_all(nodes.Test)):
             used.add(filters.TEST_STUB)
     module = relative_module(filters.MODULE_NAME, depth)
     return [f'from {module} import {", ".join(sorted(used))}'] if used else []
