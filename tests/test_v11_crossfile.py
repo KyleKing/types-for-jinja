@@ -40,6 +40,16 @@ def test_extends_missing_base_context_errors(examples_project):
     assert any(entry.mentions('page_heading') for entry in found)
 
 
+def test_super_in_a_child_block_is_clean(examples_project):
+    template = write_template(
+        'examples/crossfile/super_child.html.jinja',
+        '{#def\nmessage: str\npage_heading: str\n#}\n{% extends "base.html.jinja" %}\n'
+        '{% block content %}{{ super() }}<p>{{ message }}</p>{% endblock %}\n',
+    )
+
+    assert reported(template, _CONFIG) == []
+
+
 def test_multi_level_extends_chain_is_clean(examples_project):
     assert reported(_CROSSFILE / 'deep_child.html.jinja', _CONFIG) == []
 

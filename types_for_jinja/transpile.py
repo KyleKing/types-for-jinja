@@ -889,6 +889,8 @@ def _compare(node: nodes.Compare) -> str:
 
 
 def _call(node: nodes.Call) -> str:
+    if isinstance(node.node, nodes.Name) and node.node.name == 'super' and 'super' not in _BOUND.get():
+        return '_tj_any()'
     args = [_expr(arg) for arg in node.args]
     args.extend(f'{kw.key}={_expr(kw.value)}' for kw in node.kwargs)
     return f'{_expr(node.node)}(' + ', '.join(args) + ')'
