@@ -2,6 +2,6 @@
 
 from pprint import pprint
 
-from types_for_jinja import replace_me
+import types_for_jinja
 
-pprint(locals())  # ruff:ignore[p-print]
+pprint(vars(types_for_jinja))  # ruff:ignore[p-print]
