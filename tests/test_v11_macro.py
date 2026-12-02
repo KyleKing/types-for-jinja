@@ -78,6 +78,21 @@ title: str
 """
 
 
+_NONE_DEFAULT = """{#def
+count: int
+#}
+{% macro card(total=none) %}
+  {#def
+  total: int | None
+  #}
+  {% if total is not none %}
+    {{ total + 1 }}
+  {% endif %}
+{% endmacro %}
+{{ card(count) }}{{ card() }}
+"""
+
+
 def _checked(text: str) -> list[checked.Reported]:
     """Write the macro template into the current project and report what the checker says."""
     return reported(write_template('templates/macro.html.jinja', text), _CONFIG)
@@ -110,6 +125,10 @@ def test_declared_macro_param_checks_the_call_argument_type(examples_project):
 
 def test_declared_macro_param_with_a_default_stays_typed(examples_project):
     assert _checked(_TYPED_DEFAULT) == []
+
+
+def test_is_none_narrows_an_optional_macro_param(examples_project):
+    assert _checked(_NONE_DEFAULT) == []
 
 
 def test_undeclared_macro_params_still_check_the_body(examples_project):

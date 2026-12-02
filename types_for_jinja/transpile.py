@@ -955,6 +955,8 @@ def _filtered(node: nodes.Filter | nodes.Test) -> str:
     """Apply a filter or test as a call, using its declared signature when there is one."""
     if node.node is None:
         raise UnsupportedTemplateError(type(node).__name__)
+    if _is_none_test(node):
+        return f'({_expr(node.node)} is None)'
     softened = _soft_default(node)
     if softened is not None:
         return _softened_default(softened)
@@ -962,6 +964,11 @@ def _filtered(node: nodes.Filter | nodes.Test) -> str:
     args.extend(_expr(arg) for arg in node.args)
     args.extend(f'{kw.key}={_expr(kw.value)}' for kw in node.kwargs)
     return f'{_filter_callable(node)}(' + ', '.join(args) + ')'
+
+
+def _is_none_test(node: nodes.Node) -> bool:
+    """``is none``, which has a Python spelling the checker narrows on."""
+    return isinstance(node, nodes.Test) and node.name == 'none' and not node.args and not node.kwargs
 
 
 def _soft_default(node: nodes.Node) -> nodes.Filter | None:
@@ -1011,7 +1018,7 @@ def filter_imports(*trees: nodes.Node, depth: int = 0) -> list[str]:
             for node in tree.find_all(nodes.Filter)
             if node.node is not None and node.name in filters.RETURNS and _soft_default(node) is None
         )
-        if any(node.node is not None for node in tree.find_all(nodes.Test)):
+        if any(node.node is not None and not _is_none_test(node) for node in tree.find_all(nodes.Test)):
             used.add(filters.TEST_STUB)
     module = relative_module(filters.MODULE_NAME, depth)
     return [f'from {module} import {", ".join(sorted(used))}'] if used else []
