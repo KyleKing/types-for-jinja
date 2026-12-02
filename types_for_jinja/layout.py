@@ -258,6 +258,8 @@ def _demote_at(body: list[Line], index: int) -> list[Line] | None:
         return None
     if after is not None and after.indent > line.indent:
         return None
+    if after is not None and after.indent == line.indent and after.text.startswith(('else:', 'elif ')):
+        return None
     expr = _block_expression(line.text)
     replacement = [] if expr is None else [Line(line.indent, f'_ = {expr}', line.lineno)]
     return [*body[:index], *replacement, *body[index + 2 :]]

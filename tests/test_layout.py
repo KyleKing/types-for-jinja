@@ -56,6 +56,15 @@ def test_inline_conditional_has_an_aligned_form():
     assert aligned.code.splitlines()[3] == '_ = (name.a if name else name.b)'
 
 
+def test_an_empty_if_branch_keeps_its_else_attached():
+    source = '{#def\nx: int | None\n#}\n{% if x is none %}\n<p>a</p>\n{% else %}\n{{ x }}\n{% endif %}\n'
+
+    aligned = _aligned(source)
+
+    assert aligned is not None
+    ast.parse(aligned.code)
+
+
 def test_multi_statement_branch_still_has_no_aligned_form():
     """Only a branch that is a single checked expression fits in a conditional expression."""
     source = '{#def\nname: str\n#}\n<p>{% if name %}{{ name.a }}{{ name.c }}{% else %}{{ name.b }}{% endif %}</p>\n'
