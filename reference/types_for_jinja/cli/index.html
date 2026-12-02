@@ -1370,13 +1370,13 @@ and <code>wrapper</code> writes a typed render function per template.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>types_for_jinja/cli.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="147 "></span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="linenos" data-linenos="148 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Dispatch a subcommand; return a non-zero exit code when it reports a problem.&quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="149 "></span>    <span class="k">try</span><span class="p">:</span>
-<span class="linenos" data-linenos="150 "></span>        <span class="k">return</span> <span class="n">_dispatch</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
-<span class="linenos" data-linenos="151 "></span>    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
-<span class="linenos" data-linenos="152 "></span>        <span class="n">_warn</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s1"> (in [tool.types_for_jinja] of pyproject.toml)&#39;</span><span class="p">)</span>
-<span class="linenos" data-linenos="153 "></span>        <span class="k">return</span> <span class="n">_EXIT_BAD_CONFIG</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="151 "></span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="linenos" data-linenos="152 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Dispatch a subcommand; return a non-zero exit code when it reports a problem.&quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="153 "></span>    <span class="k">try</span><span class="p">:</span>
+<span class="linenos" data-linenos="154 "></span>        <span class="k">return</span> <span class="n">_dispatch</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+<span class="linenos" data-linenos="155 "></span>    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<span class="linenos" data-linenos="156 "></span>        <span class="n">_warn</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s1"> (in [tool.types_for_jinja] of pyproject.toml)&#39;</span><span class="p">)</span>
+<span class="linenos" data-linenos="157 "></span>        <span class="k">return</span> <span class="n">_EXIT_BAD_CONFIG</span>
 </code></pre></div>
             </details>
     </div>

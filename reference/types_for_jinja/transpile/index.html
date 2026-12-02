@@ -1654,14 +1654,14 @@ under <code>[tool.types_for_jinja]</code> is not fighting a duplicate binding.</
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>types_for_jinja/transpile.py</code></summary>
-                <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="149 "></span><span class="nd">@dataclass</span>
-<span class="linenos" data-linenos="150 "></span><span class="k">class</span><span class="w"> </span><span class="nc">GeneratedModule</span><span class="p">:</span>
-<span class="linenos" data-linenos="151 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;A transpiled type-checking stub and the context parameters it declares.&quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="152 "></span>
-<span class="linenos" data-linenos="153 "></span>    <span class="n">code</span><span class="p">:</span> <span class="nb">str</span>
-<span class="linenos" data-linenos="154 "></span>    <span class="n">param_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
-<span class="linenos" data-linenos="155 "></span>    <span class="n">lines</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Line</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
-<span class="linenos" data-linenos="156 "></span>    <span class="n">preamble_len</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+                <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="156 "></span><span class="nd">@dataclass</span>
+<span class="linenos" data-linenos="157 "></span><span class="k">class</span><span class="w"> </span><span class="nc">GeneratedModule</span><span class="p">:</span>
+<span class="linenos" data-linenos="158 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;A transpiled type-checking stub and the context parameters it declares.&quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="159 "></span>
+<span class="linenos" data-linenos="160 "></span>    <span class="n">code</span><span class="p">:</span> <span class="nb">str</span>
+<span class="linenos" data-linenos="161 "></span>    <span class="n">param_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+<span class="linenos" data-linenos="162 "></span>    <span class="n">lines</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Line</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+<span class="linenos" data-linenos="163 "></span>    <span class="n">preamble_len</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
 </code></pre></div>
               </details>
 
@@ -1716,14 +1716,14 @@ under <code>[tool.types_for_jinja]</code> is not fighting a duplicate binding.</
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>types_for_jinja/transpile.py</code></summary>
-                <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="139 "></span><span class="nd">@dataclass</span>
-<span class="linenos" data-linenos="140 "></span><span class="k">class</span><span class="w"> </span><span class="nc">Line</span><span class="p">:</span>
-<span class="linenos" data-linenos="141 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;One emitted stub statement and the template line it checks.&quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="142 "></span>
-<span class="linenos" data-linenos="143 "></span>    <span class="n">indent</span><span class="p">:</span> <span class="nb">int</span>
-<span class="linenos" data-linenos="144 "></span>    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span>
-<span class="linenos" data-linenos="145 "></span>    <span class="n">lineno</span><span class="p">:</span> <span class="nb">int</span>
-<span class="linenos" data-linenos="146 "></span>    <span class="n">foreign</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+                <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="146 "></span><span class="nd">@dataclass</span>
+<span class="linenos" data-linenos="147 "></span><span class="k">class</span><span class="w"> </span><span class="nc">Line</span><span class="p">:</span>
+<span class="linenos" data-linenos="148 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;One emitted stub statement and the template line it checks.&quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="149 "></span>
+<span class="linenos" data-linenos="150 "></span>    <span class="n">indent</span><span class="p">:</span> <span class="nb">int</span>
+<span class="linenos" data-linenos="151 "></span>    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span>
+<span class="linenos" data-linenos="152 "></span>    <span class="n">lineno</span><span class="p">:</span> <span class="nb">int</span>
+<span class="linenos" data-linenos="153 "></span>    <span class="n">foreign</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 </code></pre></div>
               </details>
 
@@ -1778,12 +1778,12 @@ single unsupported construct cannot take down a whole run.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>types_for_jinja/transpile.py</code></summary>
-                <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="131 "></span><span class="k">class</span><span class="w"> </span><span class="nc">UnsupportedTemplateError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="linenos" data-linenos="132 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;A Jinja node this v1 transpiler does not model as a typed expression.</span>
-<span class="linenos" data-linenos="133 "></span>
-<span class="linenos" data-linenos="134 "></span><span class="sd">    Callers that walk a set of templates must catch this and skip the one template, so a</span>
-<span class="linenos" data-linenos="135 "></span><span class="sd">    single unsupported construct cannot take down a whole run.</span>
-<span class="linenos" data-linenos="136 "></span><span class="sd">    &quot;&quot;&quot;</span>
+                <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="138 "></span><span class="k">class</span><span class="w"> </span><span class="nc">UnsupportedTemplateError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="linenos" data-linenos="139 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;A Jinja node this v1 transpiler does not model as a typed expression.</span>
+<span class="linenos" data-linenos="140 "></span>
+<span class="linenos" data-linenos="141 "></span><span class="sd">    Callers that walk a set of templates must catch this and skip the one template, so a</span>
+<span class="linenos" data-linenos="142 "></span><span class="sd">    single unsupported construct cannot take down a whole run.</span>
+<span class="linenos" data-linenos="143 "></span><span class="sd">    &quot;&quot;&quot;</span>
 </code></pre></div>
               </details>
 
@@ -1812,24 +1812,24 @@ single unsupported construct cannot take down a whole run.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>types_for_jinja/transpile.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 98 "></span><span class="k">def</span><span class="w"> </span><span class="nf">build_environment</span><span class="p">(</span><span class="n">syntax</span><span class="p">:</span> <span class="n">Syntax</span><span class="p">,</span> <span class="n">extensions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Environment</span><span class="p">:</span>
-<span class="linenos" data-linenos=" 99 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;A parsing-only Environment honouring a project&#39;s delimiters and declared extensions.</span>
-<span class="linenos" data-linenos="100 "></span>
-<span class="linenos" data-linenos="101 "></span><span class="sd">    An extension has to be loaded for Jinja to accept the tags it adds, so a template using</span>
-<span class="linenos" data-linenos="102 "></span><span class="sd">    ``{% trans %}`` or ``{% do %}`` fails to parse until the project declares it.</span>
-<span class="linenos" data-linenos="103 "></span><span class="sd">    &quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="104 "></span>    <span class="k">return</span> <span class="n">Environment</span><span class="p">(</span>
-<span class="linenos" data-linenos="105 "></span>        <span class="n">autoescape</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="linenos" data-linenos="106 "></span>        <span class="n">extensions</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s1">&#39;jinja2.ext.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">extensions</span> <span class="ow">or</span> <span class="p">()],</span>
-<span class="linenos" data-linenos="107 "></span>        <span class="n">block_start_string</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">block_start_string</span><span class="p">,</span>
-<span class="linenos" data-linenos="108 "></span>        <span class="n">block_end_string</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">block_end_string</span><span class="p">,</span>
-<span class="linenos" data-linenos="109 "></span>        <span class="n">variable_start_string</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">variable_start_string</span><span class="p">,</span>
-<span class="linenos" data-linenos="110 "></span>        <span class="n">variable_end_string</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">variable_end_string</span><span class="p">,</span>
-<span class="linenos" data-linenos="111 "></span>        <span class="n">comment_start_string</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">comment_start_string</span><span class="p">,</span>
-<span class="linenos" data-linenos="112 "></span>        <span class="n">comment_end_string</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">comment_end_string</span><span class="p">,</span>
-<span class="linenos" data-linenos="113 "></span>        <span class="n">line_statement_prefix</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">line_statement_prefix</span><span class="p">,</span>
-<span class="linenos" data-linenos="114 "></span>        <span class="n">line_comment_prefix</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">line_comment_prefix</span><span class="p">,</span>
-<span class="linenos" data-linenos="115 "></span>    <span class="p">)</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="105 "></span><span class="k">def</span><span class="w"> </span><span class="nf">build_environment</span><span class="p">(</span><span class="n">syntax</span><span class="p">:</span> <span class="n">Syntax</span><span class="p">,</span> <span class="n">extensions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Environment</span><span class="p">:</span>
+<span class="linenos" data-linenos="106 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;A parsing-only Environment honouring a project&#39;s delimiters and declared extensions.</span>
+<span class="linenos" data-linenos="107 "></span>
+<span class="linenos" data-linenos="108 "></span><span class="sd">    An extension has to be loaded for Jinja to accept the tags it adds, so a template using</span>
+<span class="linenos" data-linenos="109 "></span><span class="sd">    ``{% trans %}`` or ``{% do %}`` fails to parse until the project declares it.</span>
+<span class="linenos" data-linenos="110 "></span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="111 "></span>    <span class="k">return</span> <span class="n">Environment</span><span class="p">(</span>
+<span class="linenos" data-linenos="112 "></span>        <span class="n">autoescape</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="linenos" data-linenos="113 "></span>        <span class="n">extensions</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s1">&#39;jinja2.ext.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">extensions</span> <span class="ow">or</span> <span class="p">()],</span>
+<span class="linenos" data-linenos="114 "></span>        <span class="n">block_start_string</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">block_start_string</span><span class="p">,</span>
+<span class="linenos" data-linenos="115 "></span>        <span class="n">block_end_string</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">block_end_string</span><span class="p">,</span>
+<span class="linenos" data-linenos="116 "></span>        <span class="n">variable_start_string</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">variable_start_string</span><span class="p">,</span>
+<span class="linenos" data-linenos="117 "></span>        <span class="n">variable_end_string</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">variable_end_string</span><span class="p">,</span>
+<span class="linenos" data-linenos="118 "></span>        <span class="n">comment_start_string</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">comment_start_string</span><span class="p">,</span>
+<span class="linenos" data-linenos="119 "></span>        <span class="n">comment_end_string</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">comment_end_string</span><span class="p">,</span>
+<span class="linenos" data-linenos="120 "></span>        <span class="n">line_statement_prefix</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">line_statement_prefix</span><span class="p">,</span>
+<span class="linenos" data-linenos="121 "></span>        <span class="n">line_comment_prefix</span><span class="o">=</span><span class="n">syntax</span><span class="o">.</span><span class="n">line_comment_prefix</span><span class="p">,</span>
+<span class="linenos" data-linenos="122 "></span>    <span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -1854,12 +1854,12 @@ single unsupported construct cannot take down a whole run.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>types_for_jinja/transpile.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="118 "></span><span class="k">def</span><span class="w"> </span><span class="nf">deepest_line</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Node</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="linenos" data-linenos="119 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The last line any part of ``node`` occupies; Jinja records no line for a closing tag.&quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="120 "></span>    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span>
-<span class="linenos" data-linenos="121 "></span>        <span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">lineno</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">Node</span><span class="p">)</span> <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">lineno</span><span class="p">),</span>
-<span class="linenos" data-linenos="122 "></span>        <span class="n">default</span><span class="o">=</span><span class="n">node</span><span class="o">.</span><span class="n">lineno</span><span class="p">,</span>
-<span class="linenos" data-linenos="123 "></span>    <span class="p">)</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="125 "></span><span class="k">def</span><span class="w"> </span><span class="nf">deepest_line</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Node</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="linenos" data-linenos="126 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The last line any part of ``node`` occupies; Jinja records no line for a closing tag.&quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="127 "></span>    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span>
+<span class="linenos" data-linenos="128 "></span>        <span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">lineno</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">Node</span><span class="p">)</span> <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">lineno</span><span class="p">),</span>
+<span class="linenos" data-linenos="129 "></span>        <span class="n">default</span><span class="o">=</span><span class="n">node</span><span class="o">.</span><span class="n">lineno</span><span class="p">,</span>
+<span class="linenos" data-linenos="130 "></span>    <span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -1887,24 +1887,24 @@ names, and that import would otherwise go missing from the child&rsquo;s preambl
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>types_for_jinja/transpile.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 995 "></span><span class="k">def</span><span class="w"> </span><span class="nf">filter_imports</span><span class="p">(</span><span class="o">*</span><span class="n">trees</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Node</span><span class="p">,</span> <span class="n">depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="linenos" data-linenos=" 996 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The names a stub must import from the generated filter module.</span>
-<span class="linenos" data-linenos=" 997 "></span>
-<span class="linenos" data-linenos=" 998 "></span><span class="sd">    Takes every tree contributing statements to the stub, not just the template&#39;s own:</span>
-<span class="linenos" data-linenos=" 999 "></span><span class="sd">    a base template pulled in through ``extends`` can apply a filter the child never</span>
-<span class="linenos" data-linenos="1000 "></span><span class="sd">    names, and that import would otherwise go missing from the child&#39;s preamble.</span>
-<span class="linenos" data-linenos="1001 "></span><span class="sd">    &quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="1002 "></span>    <span class="n">used</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
-<span class="linenos" data-linenos="1003 "></span>    <span class="k">for</span> <span class="n">tree</span> <span class="ow">in</span> <span class="n">trees</span><span class="p">:</span>
-<span class="linenos" data-linenos="1004 "></span>        <span class="n">used</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
-<span class="linenos" data-linenos="1005 "></span>            <span class="n">filters</span><span class="o">.</span><span class="n">stub_name</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-<span class="linenos" data-linenos="1006 "></span>            <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">tree</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">Filter</span><span class="p">)</span>
-<span class="linenos" data-linenos="1007 "></span>            <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">node</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">filters</span><span class="o">.</span><span class="n">RETURNS</span> <span class="ow">and</span> <span class="n">_soft_default</span><span class="p">(</span><span class="n">node</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
-<span class="linenos" data-linenos="1008 "></span>        <span class="p">)</span>
-<span class="linenos" data-linenos="1009 "></span>        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">tree</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">Test</span><span class="p">)):</span>
-<span class="linenos" data-linenos="1010 "></span>            <span class="n">used</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">filters</span><span class="o">.</span><span class="n">TEST_STUB</span><span class="p">)</span>
-<span class="linenos" data-linenos="1011 "></span>    <span class="n">module</span> <span class="o">=</span> <span class="n">relative_module</span><span class="p">(</span><span class="n">filters</span><span class="o">.</span><span class="n">MODULE_NAME</span><span class="p">,</span> <span class="n">depth</span><span class="p">)</span>
-<span class="linenos" data-linenos="1012 "></span>    <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;from </span><span class="si">{</span><span class="n">module</span><span class="si">}</span><span class="s1"> import </span><span class="si">{</span><span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">used</span><span class="p">))</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">]</span> <span class="k">if</span> <span class="n">used</span> <span class="k">else</span> <span class="p">[]</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1056 "></span><span class="k">def</span><span class="w"> </span><span class="nf">filter_imports</span><span class="p">(</span><span class="o">*</span><span class="n">trees</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Node</span><span class="p">,</span> <span class="n">depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="linenos" data-linenos="1057 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The names a stub must import from the generated filter module.</span>
+<span class="linenos" data-linenos="1058 "></span>
+<span class="linenos" data-linenos="1059 "></span><span class="sd">    Takes every tree contributing statements to the stub, not just the template&#39;s own:</span>
+<span class="linenos" data-linenos="1060 "></span><span class="sd">    a base template pulled in through ``extends`` can apply a filter the child never</span>
+<span class="linenos" data-linenos="1061 "></span><span class="sd">    names, and that import would otherwise go missing from the child&#39;s preamble.</span>
+<span class="linenos" data-linenos="1062 "></span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="1063 "></span>    <span class="n">used</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<span class="linenos" data-linenos="1064 "></span>    <span class="k">for</span> <span class="n">tree</span> <span class="ow">in</span> <span class="n">trees</span><span class="p">:</span>
+<span class="linenos" data-linenos="1065 "></span>        <span class="n">used</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+<span class="linenos" data-linenos="1066 "></span>            <span class="n">filters</span><span class="o">.</span><span class="n">stub_name</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="linenos" data-linenos="1067 "></span>            <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">tree</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">Filter</span><span class="p">)</span>
+<span class="linenos" data-linenos="1068 "></span>            <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">node</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">filters</span><span class="o">.</span><span class="n">RETURNS</span> <span class="ow">and</span> <span class="n">_soft_default</span><span class="p">(</span><span class="n">node</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="linenos" data-linenos="1069 "></span>        <span class="p">)</span>
+<span class="linenos" data-linenos="1070 "></span>        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="n">_is_none_test</span><span class="p">(</span><span class="n">node</span><span class="p">)</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">tree</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">Test</span><span class="p">)):</span>
+<span class="linenos" data-linenos="1071 "></span>            <span class="n">used</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">filters</span><span class="o">.</span><span class="n">TEST_STUB</span><span class="p">)</span>
+<span class="linenos" data-linenos="1072 "></span>    <span class="n">module</span> <span class="o">=</span> <span class="n">relative_module</span><span class="p">(</span><span class="n">filters</span><span class="o">.</span><span class="n">MODULE_NAME</span><span class="p">,</span> <span class="n">depth</span><span class="p">)</span>
+<span class="linenos" data-linenos="1073 "></span>    <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;from </span><span class="si">{</span><span class="n">module</span><span class="si">}</span><span class="s1"> import </span><span class="si">{</span><span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">used</span><span class="p">))</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">]</span> <span class="k">if</span> <span class="n">used</span> <span class="k">else</span> <span class="p">[]</span>
 </code></pre></div>
             </details>
     </div>
@@ -1932,30 +1932,30 @@ parameter types and the imports those blocks declare.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>types_for_jinja/transpile.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="72 "></span><span class="k">def</span><span class="w"> </span><span class="nf">macro_defs</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tree</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Template</span><span class="p">,</span> <span class="n">syntax</span><span class="p">:</span> <span class="n">Syntax</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">MacroTypes</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="linenos" data-linenos="73 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Bind each ``{#def #}`` block inside a macro body to that macro.</span>
-<span class="linenos" data-linenos="74 "></span>
-<span class="linenos" data-linenos="75 "></span><span class="sd">    A block belongs to the closest macro that starts at or before it and still encloses</span>
-<span class="linenos" data-linenos="76 "></span><span class="sd">    it, so a macro nested in another macro claims its own block. Returns the per-macro</span>
-<span class="linenos" data-linenos="77 "></span><span class="sd">    parameter types and the imports those blocks declare.</span>
-<span class="linenos" data-linenos="78 "></span><span class="sd">    &quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="79 "></span>    <span class="n">macros</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">tree</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">Macro</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">node</span><span class="p">:</span> <span class="n">node</span><span class="o">.</span><span class="n">lineno</span><span class="p">)</span>
-<span class="linenos" data-linenos="80 "></span>    <span class="n">types</span><span class="p">:</span> <span class="n">MacroTypes</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="linenos" data-linenos="81 "></span>    <span class="n">imports</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="linenos" data-linenos="82 "></span>    <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">parse_defs</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">syntax</span><span class="p">):</span>
-<span class="linenos" data-linenos="83 "></span>        <span class="n">owner</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
-<span class="linenos" data-linenos="84 "></span>            <span class="p">(</span>
-<span class="linenos" data-linenos="85 "></span>                <span class="n">macro</span>
-<span class="linenos" data-linenos="86 "></span>                <span class="k">for</span> <span class="n">macro</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">macros</span><span class="p">)</span>
-<span class="linenos" data-linenos="87 "></span>                <span class="k">if</span> <span class="n">macro</span><span class="o">.</span><span class="n">lineno</span> <span class="o">&lt;=</span> <span class="n">block</span><span class="o">.</span><span class="n">lineno</span> <span class="o">&lt;=</span> <span class="n">deepest_line</span><span class="p">(</span><span class="n">macro</span><span class="p">)</span> <span class="ow">and</span> <span class="n">macro</span><span class="o">.</span><span class="n">lineno</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">types</span>
-<span class="linenos" data-linenos="88 "></span>            <span class="p">),</span>
-<span class="linenos" data-linenos="89 "></span>            <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="90 "></span>        <span class="p">)</span>
-<span class="linenos" data-linenos="91 "></span>        <span class="k">if</span> <span class="n">owner</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="92 "></span>            <span class="k">continue</span>
-<span class="linenos" data-linenos="93 "></span>        <span class="n">types</span><span class="p">[</span><span class="n">owner</span><span class="o">.</span><span class="n">lineno</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">param</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">param</span><span class="o">.</span><span class="n">annotation</span> <span class="ow">or</span> <span class="n">_ANY</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">params</span><span class="p">}</span>
-<span class="linenos" data-linenos="94 "></span>        <span class="n">imports</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">imports</span><span class="p">)</span>
-<span class="linenos" data-linenos="95 "></span>    <span class="k">return</span> <span class="n">types</span><span class="p">,</span> <span class="n">imports</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 79 "></span><span class="k">def</span><span class="w"> </span><span class="nf">macro_defs</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tree</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Template</span><span class="p">,</span> <span class="n">syntax</span><span class="p">:</span> <span class="n">Syntax</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">MacroTypes</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="linenos" data-linenos=" 80 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Bind each ``{#def #}`` block inside a macro body to that macro.</span>
+<span class="linenos" data-linenos=" 81 "></span>
+<span class="linenos" data-linenos=" 82 "></span><span class="sd">    A block belongs to the closest macro that starts at or before it and still encloses</span>
+<span class="linenos" data-linenos=" 83 "></span><span class="sd">    it, so a macro nested in another macro claims its own block. Returns the per-macro</span>
+<span class="linenos" data-linenos=" 84 "></span><span class="sd">    parameter types and the imports those blocks declare.</span>
+<span class="linenos" data-linenos=" 85 "></span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos" data-linenos=" 86 "></span>    <span class="n">macros</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">tree</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">Macro</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">node</span><span class="p">:</span> <span class="n">node</span><span class="o">.</span><span class="n">lineno</span><span class="p">)</span>
+<span class="linenos" data-linenos=" 87 "></span>    <span class="n">types</span><span class="p">:</span> <span class="n">MacroTypes</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="linenos" data-linenos=" 88 "></span>    <span class="n">imports</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos" data-linenos=" 89 "></span>    <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">parse_defs</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">syntax</span><span class="p">):</span>
+<span class="linenos" data-linenos=" 90 "></span>        <span class="n">owner</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+<span class="linenos" data-linenos=" 91 "></span>            <span class="p">(</span>
+<span class="linenos" data-linenos=" 92 "></span>                <span class="n">macro</span>
+<span class="linenos" data-linenos=" 93 "></span>                <span class="k">for</span> <span class="n">macro</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">macros</span><span class="p">)</span>
+<span class="linenos" data-linenos=" 94 "></span>                <span class="k">if</span> <span class="n">macro</span><span class="o">.</span><span class="n">lineno</span> <span class="o">&lt;=</span> <span class="n">block</span><span class="o">.</span><span class="n">lineno</span> <span class="o">&lt;=</span> <span class="n">deepest_line</span><span class="p">(</span><span class="n">macro</span><span class="p">)</span> <span class="ow">and</span> <span class="n">macro</span><span class="o">.</span><span class="n">lineno</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">types</span>
+<span class="linenos" data-linenos=" 95 "></span>            <span class="p">),</span>
+<span class="linenos" data-linenos=" 96 "></span>            <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos=" 97 "></span>        <span class="p">)</span>
+<span class="linenos" data-linenos=" 98 "></span>        <span class="k">if</span> <span class="n">owner</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos=" 99 "></span>            <span class="k">continue</span>
+<span class="linenos" data-linenos="100 "></span>        <span class="n">types</span><span class="p">[</span><span class="n">owner</span><span class="o">.</span><span class="n">lineno</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">param</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">param</span><span class="o">.</span><span class="n">annotation</span> <span class="ow">or</span> <span class="n">_ANY</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">params</span><span class="p">}</span>
+<span class="linenos" data-linenos="101 "></span>        <span class="n">imports</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">imports</span><span class="p">)</span>
+<span class="linenos" data-linenos="102 "></span>    <span class="k">return</span> <span class="n">types</span><span class="p">,</span> <span class="n">imports</span>
 </code></pre></div>
             </details>
     </div>
@@ -1986,56 +1986,59 @@ on its relative import of the generated filter signatures.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>types_for_jinja/transpile.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="159 "></span><span class="k">def</span><span class="w"> </span><span class="nf">transpile</span><span class="p">(</span>
-<span class="linenos" data-linenos="160 "></span>    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-<span class="linenos" data-linenos="161 "></span>    <span class="n">header</span><span class="p">:</span> <span class="n">TemplateHeader</span><span class="p">,</span>
-<span class="linenos" data-linenos="162 "></span>    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="163 "></span>    <span class="n">template_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="164 "></span>    <span class="n">depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-<span class="linenos" data-linenos="165 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GeneratedModule</span><span class="p">:</span>
-<span class="linenos" data-linenos="166 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Transpile ``source`` into a Python stub checkable against ``header``&#39;s context.</span>
-<span class="linenos" data-linenos="167 "></span>
-<span class="linenos" data-linenos="168 "></span><span class="sd">    ``config`` supplies project-wide Jinja Environment globals (for example</span>
-<span class="linenos" data-linenos="169 "></span><span class="sd">    ``static_url``) so a template that references them is not flagged as undefined.</span>
-<span class="linenos" data-linenos="170 "></span><span class="sd">    ``template_path`` locates the template on disk so ``extends`` / ``import`` /</span>
-<span class="linenos" data-linenos="171 "></span><span class="sd">    ``from import`` references can be resolved against it and ``config.template_dirs``.</span>
-<span class="linenos" data-linenos="172 "></span><span class="sd">    ``depth`` is how far below the output root the stub will sit, which sets the leading dots</span>
-<span class="linenos" data-linenos="173 "></span><span class="sd">    on its relative import of the generated filter signatures.</span>
-<span class="linenos" data-linenos="174 "></span><span class="sd">    &quot;&quot;&quot;</span>
-<span class="linenos" data-linenos="175 "></span>    <span class="n">config</span> <span class="o">=</span> <span class="n">config</span> <span class="ow">or</span> <span class="n">Config</span><span class="p">()</span>
-<span class="linenos" data-linenos="176 "></span>    <span class="n">env</span> <span class="o">=</span> <span class="n">build_environment</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">syntax</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">extensions</span><span class="p">)</span>
-<span class="linenos" data-linenos="177 "></span>    <span class="n">tree</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
-<span class="linenos" data-linenos="178 "></span>    <span class="n">macro_types</span><span class="p">,</span> <span class="n">macro_imports</span> <span class="o">=</span> <span class="n">macro_defs</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">tree</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">syntax</span><span class="p">)</span>
-<span class="linenos" data-linenos="179 "></span>    <span class="n">ambient</span> <span class="o">=</span> <span class="n">_ambient_names</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">header</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
-<span class="linenos" data-linenos="180 "></span>    <span class="n">ctx</span> <span class="o">=</span> <span class="n">_Emit</span><span class="p">(</span>
-<span class="linenos" data-linenos="181 "></span>        <span class="n">macro_types</span><span class="o">=</span><span class="n">macro_types</span><span class="p">,</span>
-<span class="linenos" data-linenos="182 "></span>        <span class="n">search_dirs</span><span class="o">=</span><span class="n">_search_dirs</span><span class="p">(</span><span class="n">template_path</span><span class="p">,</span> <span class="n">config</span><span class="p">),</span>
-<span class="linenos" data-linenos="183 "></span>        <span class="n">env</span><span class="o">=</span><span class="n">env</span><span class="p">,</span>
-<span class="linenos" data-linenos="184 "></span>        <span class="n">syntax</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">syntax</span><span class="p">,</span>
-<span class="linenos" data-linenos="185 "></span>        <span class="n">seen</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="n">template_path</span><span class="o">.</span><span class="n">resolve</span><span class="p">()}</span> <span class="k">if</span> <span class="n">template_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">()),</span>
-<span class="linenos" data-linenos="186 "></span>        <span class="n">ambient</span><span class="o">=</span><span class="n">ambient</span><span class="p">,</span>
-<span class="linenos" data-linenos="187 "></span>    <span class="p">)</span>
-<span class="linenos" data-linenos="188 "></span>    <span class="c1"># Set before ``_split_top_level``: loading a base template emits its macros immediately.</span>
-<span class="linenos" data-linenos="189 "></span>    <span class="n">token</span> <span class="o">=</span> <span class="n">_BOUND</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ambient</span> <span class="o">|</span> <span class="n">_bindings_in</span><span class="p">([</span><span class="n">tree</span><span class="p">]))</span>
-<span class="linenos" data-linenos="190 "></span>    <span class="k">try</span><span class="p">:</span>
-<span class="linenos" data-linenos="191 "></span>        <span class="n">split</span> <span class="o">=</span> <span class="n">_split_top_level</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span>
-<span class="linenos" data-linenos="192 "></span>        <span class="c1"># Assignments in the extended template are in scope for its expressions.</span>
-<span class="linenos" data-linenos="193 "></span>        <span class="n">widened</span> <span class="o">=</span> <span class="n">_BOUND</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">_BOUND</span><span class="o">.</span><span class="n">get</span><span class="p">()</span> <span class="o">|</span> <span class="n">_bindings_in</span><span class="p">(</span><span class="n">split</span><span class="o">.</span><span class="n">base_nodes</span><span class="p">))</span>
-<span class="linenos" data-linenos="194 "></span>        <span class="k">try</span><span class="p">:</span>
-<span class="linenos" data-linenos="195 "></span>            <span class="k">return</span> <span class="n">_emit_module</span><span class="p">(</span>
-<span class="linenos" data-linenos="196 "></span>                <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span>
-<span class="linenos" data-linenos="197 "></span>                <span class="n">header</span><span class="o">=</span><span class="n">header</span><span class="p">,</span>
-<span class="linenos" data-linenos="198 "></span>                <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
-<span class="linenos" data-linenos="199 "></span>                <span class="n">depth</span><span class="o">=</span><span class="n">depth</span><span class="p">,</span>
-<span class="linenos" data-linenos="200 "></span>                <span class="n">ctx</span><span class="o">=</span><span class="n">ctx</span><span class="p">,</span>
-<span class="linenos" data-linenos="201 "></span>                <span class="n">tree</span><span class="o">=</span><span class="n">tree</span><span class="p">,</span>
-<span class="linenos" data-linenos="202 "></span>                <span class="n">macro_imports</span><span class="o">=</span><span class="n">macro_imports</span><span class="p">,</span>
-<span class="linenos" data-linenos="203 "></span>                <span class="n">split</span><span class="o">=</span><span class="n">split</span><span class="p">,</span>
-<span class="linenos" data-linenos="204 "></span>            <span class="p">)</span>
-<span class="linenos" data-linenos="205 "></span>        <span class="k">finally</span><span class="p">:</span>
-<span class="linenos" data-linenos="206 "></span>            <span class="n">_BOUND</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">widened</span><span class="p">)</span>
-<span class="linenos" data-linenos="207 "></span>    <span class="k">finally</span><span class="p">:</span>
-<span class="linenos" data-linenos="208 "></span>        <span class="n">_BOUND</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="166 "></span><span class="k">def</span><span class="w"> </span><span class="nf">transpile</span><span class="p">(</span>
+<span class="linenos" data-linenos="167 "></span>    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="linenos" data-linenos="168 "></span>    <span class="n">header</span><span class="p">:</span> <span class="n">TemplateHeader</span><span class="p">,</span>
+<span class="linenos" data-linenos="169 "></span>    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="170 "></span>    <span class="n">template_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="171 "></span>    <span class="n">depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos" data-linenos="172 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GeneratedModule</span><span class="p">:</span>
+<span class="linenos" data-linenos="173 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Transpile ``source`` into a Python stub checkable against ``header``&#39;s context.</span>
+<span class="linenos" data-linenos="174 "></span>
+<span class="linenos" data-linenos="175 "></span><span class="sd">    ``config`` supplies project-wide Jinja Environment globals (for example</span>
+<span class="linenos" data-linenos="176 "></span><span class="sd">    ``static_url``) so a template that references them is not flagged as undefined.</span>
+<span class="linenos" data-linenos="177 "></span><span class="sd">    ``template_path`` locates the template on disk so ``extends`` / ``import`` /</span>
+<span class="linenos" data-linenos="178 "></span><span class="sd">    ``from import`` references can be resolved against it and ``config.template_dirs``.</span>
+<span class="linenos" data-linenos="179 "></span><span class="sd">    ``depth`` is how far below the output root the stub will sit, which sets the leading dots</span>
+<span class="linenos" data-linenos="180 "></span><span class="sd">    on its relative import of the generated filter signatures.</span>
+<span class="linenos" data-linenos="181 "></span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="182 "></span>    <span class="n">config</span> <span class="o">=</span> <span class="n">config</span> <span class="ow">or</span> <span class="n">Config</span><span class="p">()</span>
+<span class="linenos" data-linenos="183 "></span>    <span class="n">env</span> <span class="o">=</span> <span class="n">build_environment</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">syntax</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">extensions</span><span class="p">)</span>
+<span class="linenos" data-linenos="184 "></span>    <span class="n">tree</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+<span class="linenos" data-linenos="185 "></span>    <span class="n">macro_types</span><span class="p">,</span> <span class="n">macro_imports</span> <span class="o">=</span> <span class="n">macro_defs</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">tree</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">syntax</span><span class="p">)</span>
+<span class="linenos" data-linenos="186 "></span>    <span class="n">ambient</span> <span class="o">=</span> <span class="n">_ambient_names</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">header</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
+<span class="linenos" data-linenos="187 "></span>    <span class="n">ctx</span> <span class="o">=</span> <span class="n">_Emit</span><span class="p">(</span>
+<span class="linenos" data-linenos="188 "></span>        <span class="n">macro_types</span><span class="o">=</span><span class="n">macro_types</span><span class="p">,</span>
+<span class="linenos" data-linenos="189 "></span>        <span class="n">search_dirs</span><span class="o">=</span><span class="n">_search_dirs</span><span class="p">(</span><span class="n">template_path</span><span class="p">,</span> <span class="n">config</span><span class="p">),</span>
+<span class="linenos" data-linenos="190 "></span>        <span class="n">env</span><span class="o">=</span><span class="n">env</span><span class="p">,</span>
+<span class="linenos" data-linenos="191 "></span>        <span class="n">syntax</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">syntax</span><span class="p">,</span>
+<span class="linenos" data-linenos="192 "></span>        <span class="n">seen</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="n">template_path</span><span class="o">.</span><span class="n">resolve</span><span class="p">()}</span> <span class="k">if</span> <span class="n">template_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">()),</span>
+<span class="linenos" data-linenos="193 "></span>        <span class="n">ambient</span><span class="o">=</span><span class="n">ambient</span><span class="p">,</span>
+<span class="linenos" data-linenos="194 "></span>    <span class="p">)</span>
+<span class="linenos" data-linenos="195 "></span>    <span class="c1"># Set before ``_split_top_level``: loading a base template emits its macros immediately.</span>
+<span class="linenos" data-linenos="196 "></span>    <span class="n">token</span> <span class="o">=</span> <span class="n">_BOUND</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ambient</span> <span class="o">|</span> <span class="n">_bindings_in</span><span class="p">([</span><span class="n">tree</span><span class="p">]))</span>
+<span class="linenos" data-linenos="197 "></span>    <span class="n">declared</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="p">((</span><span class="n">param</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">param</span><span class="o">.</span><span class="n">annotation</span><span class="p">)</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">header</span><span class="o">.</span><span class="n">params</span><span class="p">),</span> <span class="o">*</span><span class="n">config</span><span class="o">.</span><span class="n">globals</span><span class="p">]</span>
+<span class="linenos" data-linenos="198 "></span>    <span class="n">mappings</span> <span class="o">=</span> <span class="n">_MAPPINGS</span><span class="o">.</span><span class="n">set</span><span class="p">((</span><span class="n">_mapping_names</span><span class="p">(</span><span class="n">declared</span><span class="p">)</span> <span class="o">-</span> <span class="n">_bindings_in</span><span class="p">([</span><span class="n">tree</span><span class="p">]))</span> <span class="o">|</span> <span class="n">_dict_literal_names</span><span class="p">(</span><span class="n">tree</span><span class="p">))</span>
+<span class="linenos" data-linenos="199 "></span>    <span class="k">try</span><span class="p">:</span>
+<span class="linenos" data-linenos="200 "></span>        <span class="n">split</span> <span class="o">=</span> <span class="n">_split_top_level</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span>
+<span class="linenos" data-linenos="201 "></span>        <span class="c1"># Assignments in the extended template are in scope for its expressions.</span>
+<span class="linenos" data-linenos="202 "></span>        <span class="n">widened</span> <span class="o">=</span> <span class="n">_BOUND</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">_BOUND</span><span class="o">.</span><span class="n">get</span><span class="p">()</span> <span class="o">|</span> <span class="n">_bindings_in</span><span class="p">(</span><span class="n">split</span><span class="o">.</span><span class="n">base_nodes</span><span class="p">))</span>
+<span class="linenos" data-linenos="203 "></span>        <span class="k">try</span><span class="p">:</span>
+<span class="linenos" data-linenos="204 "></span>            <span class="k">return</span> <span class="n">_emit_module</span><span class="p">(</span>
+<span class="linenos" data-linenos="205 "></span>                <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span>
+<span class="linenos" data-linenos="206 "></span>                <span class="n">header</span><span class="o">=</span><span class="n">header</span><span class="p">,</span>
+<span class="linenos" data-linenos="207 "></span>                <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
+<span class="linenos" data-linenos="208 "></span>                <span class="n">depth</span><span class="o">=</span><span class="n">depth</span><span class="p">,</span>
+<span class="linenos" data-linenos="209 "></span>                <span class="n">ctx</span><span class="o">=</span><span class="n">ctx</span><span class="p">,</span>
+<span class="linenos" data-linenos="210 "></span>                <span class="n">tree</span><span class="o">=</span><span class="n">tree</span><span class="p">,</span>
+<span class="linenos" data-linenos="211 "></span>                <span class="n">macro_imports</span><span class="o">=</span><span class="n">macro_imports</span><span class="p">,</span>
+<span class="linenos" data-linenos="212 "></span>                <span class="n">split</span><span class="o">=</span><span class="n">split</span><span class="p">,</span>
+<span class="linenos" data-linenos="213 "></span>            <span class="p">)</span>
+<span class="linenos" data-linenos="214 "></span>        <span class="k">finally</span><span class="p">:</span>
+<span class="linenos" data-linenos="215 "></span>            <span class="n">_BOUND</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">widened</span><span class="p">)</span>
+<span class="linenos" data-linenos="216 "></span>    <span class="k">finally</span><span class="p">:</span>
+<span class="linenos" data-linenos="217 "></span>        <span class="n">_MAPPINGS</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">mappings</span><span class="p">)</span>
+<span class="linenos" data-linenos="218 "></span>        <span class="n">_BOUND</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
