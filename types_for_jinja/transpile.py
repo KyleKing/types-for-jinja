@@ -523,7 +523,7 @@ def _macro_params(node: nodes.Macro, macro_types: MacroTypes, *, caller: bool = 
 
 def _macro_param(name: str, type_str: str | None, *, defaulted: bool) -> str:
     if type_str is None:
-        return f'{name}=None' if defaulted else name
+        return f'{name}=_tj_default' if defaulted else name
     return f'{name}: {type_str} = _tj_default' if defaulted else f'{name}: {type_str}'
 
 

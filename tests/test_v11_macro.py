@@ -93,6 +93,15 @@ count: int
 """
 
 
+_UNTYPED_DEFAULT = """{#def
+#}
+{% macro chips(items=()) %}
+  {% for item in items %}{{ item }}{% endfor %}
+{% endmacro %}
+{{ chips(['a']) }}
+"""
+
+
 def _checked(text: str) -> list[checked.Reported]:
     """Write the macro template into the current project and report what the checker says."""
     return reported(write_template('templates/macro.html.jinja', text), _CONFIG)
@@ -129,6 +138,10 @@ def test_declared_macro_param_with_a_default_stays_typed(examples_project):
 
 def test_is_none_narrows_an_optional_macro_param(examples_project):
     assert _checked(_NONE_DEFAULT) == []
+
+
+def test_an_undeclared_param_with_a_default_is_not_inferred_from_none(examples_project):
+    assert _checked(_UNTYPED_DEFAULT) == []
 
 
 def test_undeclared_macro_params_still_check_the_body(examples_project):
