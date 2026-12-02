@@ -1667,7 +1667,7 @@ wheels = [
 
 [[package]]
 name = "types-for-jinja"
-version = "1.1.5"
+version = "1.1.6"
 source = { editable = "." }
 default-groups = ["dev", "template"]
 dependencies = [

@@ -2,6 +2,25 @@
 
 ### Fix
 
+- **transpile**: read a key on a name set once to a dict literal as item access
+- **cli**: say what an unaligned stub costs and how to avoid it
+- **transpile**: read a dict key written as an attribute as item access
+- **cli**: report a missing path instead of raising
+- **transpile**: bind an undeclared macro default to Any instead of None
+- **transpile**: emit the is none test as an identity check so it narrows
+- **transpile**: model super() as an untyped call
+- **transpile**: bind caller as a keyword parameter so a macro can test it
+- **layout**: keep else attached to an if branch that checks nothing
+- use Generator for contextmanager return type
+
+### Refactor
+
+- **transpile**: drop a redundant None guard on tests
+
+## 1.1.5 (2026-12-02)
+
+### Fix
+
 - **deps**: raise locked packages past open Dependabot advisories and bump doneram to v3.2.2
 - **transpile**: check macro-only files and bind caller, call-block arguments, and block set names
 - **transpile**: emit imports from included files in includee as well
