@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import contextvars
 import keyword
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -937,7 +937,7 @@ def _stored_names(target: nodes.Node) -> list[str]:
 
 
 @contextmanager
-def _scoped(names: frozenset[str]) -> Iterator[None]:
+def _scoped(names: frozenset[str]) -> Generator[None, None, None]:
     """Bind ``names`` for the duration of one nested emit."""
     token = _BOUND.set(names)
     try:
