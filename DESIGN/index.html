@@ -1847,8 +1847,8 @@ invocations, and CI sets <code>TYPES_FOR_JINJA_REQUIRE_CHECKERS</code> so a miss
 fails rather than skips.</p>
 <p>Two defects had to be fixed first, and both were invisible under pyright alone.
 The stub reused one <code>_</code> name for every expression check, so mypy took its
-declared type from the first assignment and reported <code>Incompatible types in
-assignment</code> on every later one.
+declared type from the first assignment and reported <code>Incompatible types in assignment</code>
+on every later one.
 The preamble now declares <code>_: _TJAny</code>.
 The generated filter signatures also had <code>...</code> bodies in a real module, which ty
 reports as <code>empty-body</code>, so they raise instead.
@@ -1858,8 +1858,9 @@ to have, and mypy from 12 to the same 3.</p>
 The generated stub-to-stub imports used bare module names, which only resolved
 because ty and mypy infer the output directory as a source root when it has no
 <code>__init__.py</code>.
-Passing an explicit search path defeats that inference, so <code>ty check
---extra-search-path . .</code> reported <code>unresolved-import</code> on every template using a
+Passing an explicit search path defeats that inference, so
+<code>ty check --extra-search-path . .</code> reported <code>unresolved-import</code> on every template using
+a
 filter or a cross-file macro.
 The imports are relative now, over a package marker at the output root, which
 resolves structurally in every invocation shape measured:

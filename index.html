@@ -1667,8 +1667,8 @@ excerpt becomes the template&rsquo;s own line:</p>
 <span class="linenos" data-linenos="6 "></span><span class="go">  |              ^^^^^^^^^</span>
 <span class="linenos" data-linenos="7 "></span><span class="go">  |</span>
 </code></pre></div>
-<p><code>remap</code> reads text output from ty, mypy, and pyright, plus <code>pyright
---outputjson</code>, <code>mypy --output json</code>, and ty&rsquo;s <code>gitlab</code> and <code>github</code> formats.
+<p><code>remap</code> reads text output from ty, mypy, and pyright, plus <code>pyright --outputjson</code>,
+<code>mypy --output json</code>, and ty&rsquo;s <code>gitlab</code> and <code>github</code> formats.
 A path outside the stub tree passes through untouched, so piping a whole-project
 run leaves the project&rsquo;s own diagnostics exactly as the checker wrote them.</p>
 <p>The <code>{#def #}</code> block is a plain Jinja comment, so the template renders exactly
@@ -1717,8 +1717,7 @@ Declaring the extension is what makes the rest of the template checkable:</p>
 <p><code>i18n</code> also declares the names it injects (<code>_</code>, <code>gettext</code>, <code>ngettext</code>,
 <code>pgettext</code>, <code>npgettext</code>), so a template using them needs nothing else.
 Jinja&rsquo;s own globals (<code>namespace</code>, <code>cycler</code>, <code>joiner</code>, <code>lipsum</code>) are declared
-automatically when a template names one, including the <code>{% set ns.total = ...
-%}</code> form.</p>
+automatically when a template names one, including the <code>{% set ns.total = ... %}</code> form.</p>
 <p>Jinja&rsquo;s built-in filters carry their return type, so a filtered expression is
 still checked:
 <code>{{ items | length }}</code> is an <code>int</code>, and <code>{% for x in items | sort %}</code> still
@@ -1891,8 +1890,8 @@ Checkers spell that differently, so name yours if you run only one:</p>
 <span class="linenos" data-linenos="2 "></span><span class="n">suppression</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ty&quot;</span><span class="w"> </span><span class="c1"># portable (default), mypy, pyright, or ty</span>
 </code></pre></div>
 <p>The default emits <code># type: ignore</code>, which pyright, ty, and mypy all honour.
-Naming a checker emits only what that checker reads, so <code>pyright</code> writes <code>#
-pyright: ignore</code> and mypy will not honour it.
+Naming a checker emits only what that checker reads, so <code>pyright</code> writes
+<code># pyright: ignore</code> and mypy will not honour it.
 Suppression is blanket per line rather than per code, because rule codes differ
 between checkers and a wrong one fails to suppress.</p>
 <h2 id="typed-render-calls-optional">Typed render calls (optional)<a class="headerlink" href="#typed-render-calls-optional" title="Permanent link">⚓︎</a></h2>
