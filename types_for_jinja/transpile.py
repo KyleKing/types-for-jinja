@@ -11,6 +11,7 @@ from __future__ import annotations
 import ast
 import contextvars
 import keyword
+from collections import Counter
 from collections.abc import Generator, Iterable
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
@@ -194,7 +195,7 @@ def transpile(
     # Set before ``_split_top_level``: loading a base template emits its macros immediately.
     token = _BOUND.set(ambient | _bindings_in([tree]))
     declared = [*((param.name, param.annotation) for param in header.params), *config.globals]
-    mappings = _MAPPINGS.set(_mapping_names(declared) - _bindings_in([tree]))
+    mappings = _MAPPINGS.set((_mapping_names(declared) - _bindings_in([tree])) | _dict_literal_names(tree))
     try:
         split = _split_top_level(tree, ctx)
         # Assignments in the extended template are in scope for its expressions.
@@ -952,6 +953,15 @@ def _bindings_in(roots: list[nodes.Node]) -> frozenset[str]:
         for node in root.find_all(nodes.Node):
             names.update(_binding_names(node))
     return frozenset(names)
+
+
+def _dict_literal_names(tree: nodes.Template) -> frozenset[str]:
+    counts = Counter(name for node in tree.find_all(nodes.Node) for name in _binding_names(node))
+    return frozenset(
+        node.target.name
+        for node in tree.find_all(nodes.Assign)
+        if isinstance(node.target, nodes.Name) and isinstance(node.node, nodes.Dict) and counts[node.target.name] == 1
+    )
 
 
 def _binding_names(node: nodes.Node) -> list[str]:

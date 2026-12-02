@@ -74,6 +74,8 @@ def test_dict_key_read_as_attribute_is_item_access_unless_it_is_a_method_or_rebo
         '{{ paths.flag }}{{ paths.items() }}{{ user.name }}\n'
         '{% macro card(opts) %}{#def opts: Mapping[str, int] #}{{ opts.size }}{% endmacro %}\n'
         '{% for paths in [user] %}{{ paths.flag }}{% endfor %}'
+        "{% set cfg = {'flag': 1} %}{{ cfg.flag }}{{ cfg.items() }}"
+        "{% set twice = {'flag': 1} %}{% set twice = user %}{{ twice.flag }}"
     )
 
     code = _code(src)
@@ -82,4 +84,7 @@ def test_dict_key_read_as_attribute_is_item_access_unless_it_is_a_method_or_rebo
     assert 'paths.items()' in code
     assert 'user.name' in code
     assert "opts['size']" in code
+    assert "cfg['flag']" in code
+    assert 'cfg.items()' in code
+    assert 'twice.flag' in code
     assert "paths['flag']" in _code('{#def paths: dict[str, str] #}\n{{ paths.flag }}')
