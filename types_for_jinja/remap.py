@@ -258,7 +258,10 @@ def _annotation_line(line: str, remapper: Remapper) -> str:
     match = _ANNOTATION_RE.match(line)
     if match is None:
         return _remap_text(line, remapper)
-    attrs = dict(pair.split('=', 1) for pair in match.group('attrs').split(',') if '=' in pair)
+    attrs = {
+        key: _unescape_property(value)
+        for key, value in (pair.split('=', 1) for pair in match.group('attrs').split(',') if '=' in pair)
+    }
     if 'file' not in attrs:
         return line
     stub_line, stub_column = int(attrs.get('line', 1)), int(attrs.get('col', 1))
@@ -270,8 +273,24 @@ def _annotation_line(line: str, remapper: Remapper) -> str:
         attrs['endLine'] = str(int(attrs['endLine']) + located.line - stub_line)
     if 'endColumn' in attrs:
         attrs['endColumn'] = str(int(attrs['endColumn']) + located.column - stub_column)
-    rendered = ','.join(f'{key}={value}' for key, value in attrs.items())
+    rendered = ','.join(f'{key}={_escape_property(value)}' for key, value in attrs.items())
     return f'::{match.group("level")} {rendered}::{_remap_text(match.group("message"), remapper)}'
+
+
+_PROPERTY_ESCAPES = (('%', '%25'), ('\r', '%0D'), ('\n', '%0A'), (':', '%3A'), (',', '%2C'))
+"""GitHub's workflow-command escapes, so a Windows ``file=C%3A\\...`` reads as a real path."""
+
+
+def _unescape_property(value: str) -> str:
+    for raw, escaped in reversed(_PROPERTY_ESCAPES):
+        value = value.replace(escaped, raw)
+    return value
+
+
+def _escape_property(value: str) -> str:
+    for raw, escaped in _PROPERTY_ESCAPES:
+        value = value.replace(raw, escaped)
+    return value
 
 
 def _remap_pyright_json(payload: str, remapper: Remapper) -> str:

@@ -27,11 +27,16 @@ _IDENTIFIER = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
 
 @pytest.fixture
 def project(tmp_path, monkeypatch):
-    """A generated stub tree over the fixture project, with the checker's cwd at its root."""
-    monkeypatch.chdir(tmp_path)
-    backends.write_project(tmp_path)
+    """A generated stub tree over the fixture project, with the checker's cwd at its root.
+
+    The comma makes GitHub annotations escape the absolute path, as a Windows drive colon does.
+    """
+    root = tmp_path / 'a,b'
+    root.mkdir()
+    monkeypatch.chdir(root)
+    backends.write_project(root)
     write(generate(sorted(Path('templates').glob('*.jinja')), Path(STUB_DIR)))
-    return tmp_path
+    return root
 
 
 @pytest.fixture
