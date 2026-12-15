@@ -112,4 +112,4 @@ def test_a_path_that_does_not_exist_is_an_error_not_a_traceback(project, capsys)
     code = main(['generate', 'no/such/templates'])
 
     assert code == _EXIT_BAD_CONFIG
-    assert 'no such file or directory: no/such/templates' in capsys.readouterr().err
+    assert f'no such file or directory: {Path("no/such/templates")}' in capsys.readouterr().err
