@@ -4,4 +4,4 @@ from pprint import pprint
 
 import types_for_jinja
 
-pprint(vars(types_for_jinja))  # ruff:ignore[p-print]
+pprint(vars(types_for_jinja))  # ruff:ignore[pprint]
