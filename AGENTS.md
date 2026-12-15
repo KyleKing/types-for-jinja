@@ -13,7 +13,7 @@ Run `./run main` before reporting work as done.
 ## Layout
 
 - Source lives in `types_for_jinja/` and tests under `tests/`
-- Docs live in `docs/docs/` and build with mkdocs
+- Docs live in `docs/docs/` and build with Zensical
 
 ## Conventions
 
